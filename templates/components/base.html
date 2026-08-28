@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frayed Studio</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/base.css') }}"
+    />
+
+    <!--preload fonts/images-->
+
+    {% block extra_head %}{% endblock %}
+
+    <style>
+      html {
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.15s ease-in;
+      }
+      html.rendered {
+        visibility: visible;
+        opacity: 1;
+      }
+    </style>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.documentElement.classList.add("rendered");
+      });
+    </script>
+  </head>
+
+  <body>
+    <main>{% block content %}{% endblock %}</main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+  </body>
+</html>

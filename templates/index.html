@@ -1,0 +1,66 @@
+{% extends "components/base.html" %} {% block extra_head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/index.css') }}"
+/>
+{% endblock %} {% block content %} {% include 'components/header.html' %}
+
+<section class="hero-section">
+  <div class="hero-grid">
+    <img
+      src="{{ url_for('static', filename='photos/Hero-image-1.PNG') }}"
+      class="hero-img img-outer"
+      alt="Look 1"
+    />
+    <img
+      src="{{ url_for('static', filename='photos/Hero-image-2.PNG') }}"
+      class="hero-img img-inner"
+      alt="Look 2"
+    />
+    <img
+      src="{{ url_for('static', filename='photos/Hero-image-3.PNG') }}"
+      class="hero-img img-inner"
+      alt="Look 3"
+    />
+    <img
+      src="{{ url_for('static', filename='photos/Hero-image-4.PNG') }}"
+      class="hero-img img-outer"
+      alt="Look 4"
+    />
+  </div>
+  <div class="image-overlay"></div>
+  <div class="hero-overlay">
+    <h2>Coming Soon</h2>
+    <form
+      class="waitlist-form"
+      action="{{ url_for('subscribe') }}"
+      method="post"
+      novalidate
+    >
+      <label class="sr-only" for="email">Email address</label>
+      <div class="waitlist-row">
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          maxlength="120"
+          placeholder="Enter your email"
+          required
+        />
+        <button type="submit">Notify me</button>
+      </div>
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <p
+        class="waitlist-message waitlist-message--{{ category }}"
+        role="status"
+      >
+        {{ message }}
+      </p>
+      {% endfor %} {% endif %} {% endwith %}
+    </form>
+  </div>
+</section>
+{% endblock %}
